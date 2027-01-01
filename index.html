@@ -479,17 +479,23 @@
     document.getElementById('stat-updated').textContent = list.length ? fmtDate(list[0].pushed_at) : '—';
   }
 
-  function render(repos) {
-    var list = (repos || []).filter(function (r) {
-      return r && r.name && r.name.toLowerCase() !== SELF_REPO;
-    }).slice();
-    list.sort(function (a, b) { return new Date(b.pushed_at) - new Date(a.pushed_at); });
+  function fmtDateTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
 
+  var lastSig = '';
+  var lastNote = '';
+
+  function render(list, note) {
     if (!list.length) {
+      sub.textContent = '暂无公开仓库';
       grid.innerHTML = '<div class="state-msg">暂无公开仓库</div>';
       return;
     }
-    sub.textContent = '共 ' + list.length + ' 个公开仓库 · 实时同步自 GitHub';
+    sub.textContent = '共 ' + list.length + ' 个公开仓库 · ' + note;
     setStats(list);
 
     grid.innerHTML = list.map(function (r) {
@@ -525,14 +531,67 @@
     }).join('');
   }
 
-  render(FALLBACK);
+  // 统一入口：过滤站点仓库、按最近推送排序、内容未变化时不重绘
+  function show(repos, note) {
+    var list = (repos || []).filter(function (r) {
+      return r && r.name && r.name.toLowerCase() !== SELF_REPO;
+    }).slice();
+    list.sort(function (a, b) { return new Date(b.pushed_at) - new Date(a.pushed_at); });
+    var sig = JSON.stringify(list.map(function (r) {
+      return [r.name, r.html_url, r.description, r.language, r.stargazers_count, r.pushed_at];
+    }));
+    if (sig !== lastSig) {
+      lastSig = sig;
+      lastNote = note;
+      render(list, note);
+    } else if (note !== lastNote) {
+      lastNote = note;
+      if (list.length) sub.textContent = '共 ' + list.length + ' 个公开仓库 · ' + note;
+    }
+  }
 
-  fetch('https://api.github.com/users/' + GITHUB_USER + '/repos?per_page=100&sort=pushed', {
-    headers: { 'Accept': 'application/vnd.github+json' }
-  })
-    .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-    .then(function (data) { if (Array.isArray(data)) render(data); })
-    .catch(function () { /* 保留兜底数据，不打断页面 */ });
+  var SYNC_URL = 'data/repos.json';
+  var API_URL = 'https://api.github.com/users/' + GITHUB_USER + '/repos?per_page=100&sort=pushed';
+  var lastLiveAt = 0;
+
+  // 1) 先用内置兜底数据立即渲染
+  // 2) 读取定时同步生成的 data/repos.json（由本机计划任务每 3 小时更新）
+  // 3) 再用 GitHub 实时接口刷新一次
+  show(FALLBACK, '实时同步自 GitHub');
+
+  function loadSynced() {
+    return fetch(SYNC_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (d) {
+        if (d && Array.isArray(d.repos)) {
+          show(d.repos, d.generated_at ? '数据同步于 ' + fmtDateTime(d.generated_at) : '自动同步自 GitHub');
+        }
+      })
+      .catch(function () {});
+  }
+
+  function loadLive() {
+    lastLiveAt = Date.now();
+    return fetch(API_URL + '&ts=' + Date.now(), {
+      headers: { 'Accept': 'application/vnd.github+json' },
+      cache: 'no-store'
+    })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (data) { if (Array.isArray(data)) show(data, '实时同步自 GitHub'); })
+      .catch(function () {});
+  }
+
+  loadSynced().then(loadLive);
+
+  // 页面保持打开时每 5 分钟自动刷新；切回标签页时也会刷新
+  setInterval(function () {
+    if (document.hidden) return;
+    if (Date.now() - lastLiveAt < 4.5 * 60 * 1000) return;
+    loadLive();
+  }, 60 * 1000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && Date.now() - lastLiveAt > 60 * 1000) loadLive();
+  });
 
   // 滚动渐显
   var revealEls = document.querySelectorAll('.reveal');
