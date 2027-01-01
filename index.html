@@ -215,10 +215,6 @@
   .skill-list li:last-child { padding-bottom: 0; }
   .skill-list strong { font-weight: 600; color: var(--ink); }
   .skill-list span { color: var(--ink-muted); }
-  .skill-group { margin-top: 20px; }
-  .skill-group + .skill-group { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--hairline); }
-  .skill-group-title { font-size: 13px; font-weight: 600; line-height: 1.23; letter-spacing: 0.04em; color: var(--link); }
-  .skill-group .skill-list { margin-top: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
   .chip {
     padding: 12px 16px; border-radius: 999px;
@@ -442,25 +438,17 @@
       <div class="about-grid">
         <div class="about-card about-skills reveal">
           <p class="card-title">核心技术栈</p>
-          <div class="skill-group">
-            <p class="skill-group-title">PLC 方向</p>
-            <ul class="skill-list">
-              <li><strong>PLC 编程</strong><span>熟练掌握欧姆龙、基恩士、西门子、CODESYS（倍福 / 汇川 / 信捷等）</span></li>
-              <li><strong>运动控制</strong><span>熟练掌握多轴运动控制、电子凸轮 / 齿轮、轴组控制与自定义运动学</span></li>
-              <li><strong>HMI 开发</strong><span>熟练使用 MCGS（昆仑通态）、WEINVIEW（威纶通）、西门子、CODESYS、汇川</span></li>
-              <li><strong>工业机器人集成</strong><span>熟悉 Epson、三菱、安川、电装、雅马哈、东芝等品牌</span></li>
-              <li><strong>设备集成</strong><span>熟悉视觉交互（引导取放料、手眼标定、瑕疵检测）、RFID、条码、称重、拧紧枪、点胶模组、激光焊接 / 打标等第三方设备集成</span></li>
-              <li><strong>状态管理</strong><span>熟悉 PackML 标准状态机与设备状态管理</span></li>
-              <li><strong>电气制图</strong><span>熟练使用 EPLAN 完成电气原理图设计与制图</span></li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <p class="skill-group-title">上位机方向</p>
-            <ul class="skill-list">
-              <li><strong>上位机开发</strong><span>熟练使用 C# WinForms、WPF 与 Avalonia 开发工业上位机程序</span></li>
-              <li><strong>通信协议</strong><span>精通 RS232/485、Modbus RTU/TCP、TCP/IP，熟悉 EtherCAT、PROFINET、EtherNet/IP 等工业总线</span></li>
-            </ul>
-          </div>
+          <ul class="skill-list">
+            <li><strong>PLC 编程</strong><span>熟练掌握欧姆龙、基恩士、西门子、CODESYS（倍福 / 汇川 / 信捷等）</span></li>
+            <li><strong>运动控制</strong><span>熟练掌握多轴运动控制、电子凸轮 / 齿轮、轴组控制与自定义运动学</span></li>
+            <li><strong>HMI 开发</strong><span>熟练使用 MCGS（昆仑通态）、WEINVIEW（威纶通）、西门子、CODESYS、汇川</span></li>
+            <li><strong>工业机器人集成</strong><span>熟悉 Epson、三菱、安川、电装、雅马哈、东芝等品牌</span></li>
+            <li><strong>设备集成</strong><span>熟悉视觉交互（引导取放料、手眼标定、瑕疵检测）、RFID、条码、称重、拧紧枪、点胶模组、激光焊接 / 打标等第三方设备集成</span></li>
+            <li><strong>上位机开发</strong><span>熟练使用 C# WinForms、WPF 与 Avalonia 开发工业上位机程序</span></li>
+            <li><strong>电气制图</strong><span>熟练使用 EPLAN 完成电气原理图设计与制图</span></li>
+            <li><strong>状态管理</strong><span>熟悉 PackML 标准状态机与设备状态管理</span></li>
+            <li><strong>通信协议</strong><span>精通 RS232/485、Modbus RTU/TCP、TCP/IP，熟悉 EtherCAT、PROFINET、EtherNet/IP 等工业总线</span></li>
+          </ul>
         </div>
         <div class="about-side">
           <div class="about-card reveal">
