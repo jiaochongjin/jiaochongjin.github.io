@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>焦崇金 · 工业自动化工程师</title>
-<meta name="description" content="焦崇金的个人主页：工业自动化工程师，专注运动控制、工业通信与 C# WPF 上位工具开发。">
+<meta name="description" content="焦崇金的个人主页：工业自动化工程师，专注 PLC、工业机器人与 C# 上位机开发。">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/avatar.png">
@@ -205,6 +205,27 @@
   }
   .chip:hover { border-color: var(--primary-focus); }
 
+  .about-cards { display: grid; gap: 16px; }
+  .about-card .card-title { font-weight: 600; }
+  .about-card .card-title + p { margin-top: 6px; }
+  .skill-list { list-style: none; margin-top: 14px; }
+  .skill-list li {
+    display: grid; grid-template-columns: 7.4em 1fr; gap: 12px; align-items: baseline;
+    padding-top: 12px; border-top: 1px solid var(--divider);
+    font-size: 15px; line-height: 1.5;
+  }
+  .skill-list li + li { margin-top: 12px; }
+  .skill-list strong { font-weight: 600; color: var(--ink); }
+  .skill-list span { color: var(--ink-muted); }
+  .exp { margin-top: 48px; }
+  .exp-list { list-style: none; margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .exp-list li { padding: 20px 22px; background: var(--about-card-bg); border: 1px solid var(--hairline); border-radius: 18px; }
+  .exp-date { display: block; font-size: 14px; line-height: 1.29; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .exp-role { display: block; margin-top: 6px; font-size: 17px; font-weight: 600; line-height: 1.24; }
+  .exp-note { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+  @media (max-width: 833px) { .exp-list { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .skill-list li { grid-template-columns: 1fr; gap: 2px; } }
+
   /* ===== 项目（深色 tile） ===== */
   .tile-projects {
     --card-bg: var(--surface-tile-2);
@@ -371,7 +392,7 @@
     <div class="container hero-inner">
       <p class="eyebrow">工业自动化工程师</p>
       <h1>焦崇金</h1>
-      <p class="hero-tagline">专注运动控制与工业通信，长期开发 CODESYS 工程与 C# 上位工具。</p>
+      <p class="hero-tagline">专注工业自动化与运动控制，深耕 PLC、机器人与 C# 上位机开发。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">查看项目</a>
         <a class="btn btn-ghost" href="https://github.com/jiaochongjin" target="_blank" rel="noopener">
@@ -408,24 +429,47 @@
           <h2>从控制层<br>到界面层</h2>
         </div>
         <div class="reveal">
-          <div class="about-card">
-            <p>从事工业自动化与运动控制开发，熟悉欧姆龙、西门子、三菱等 PLC 平台及 CODESYS / MetaFacture 工程开发，日常工作涵盖伺服运动控制、电气设计与硬件选型，以及工业通信协议实现。</p>
-            <p>具备爱普生、三菱、电装等品牌机器人程序开发，以及昆仑通态、威纶通、西门子等触摸屏程序开发经验。</p>
-            <p>同时维护一套自用的 C# WPF / Avalonia 上位工具链，覆盖通信测试、远程运维与设备管理；也会做一些 Android 车机相关的开源尝试。</p>
+          <div class="about-cards">
+            <div class="about-card">
+              <p class="card-title">核心技术栈</p>
+              <p>长期专注于工业自动化领域，具备扎实的技术积累，熟练掌握以下核心技术：</p>
+              <ul class="skill-list">
+                <li><strong>PLC 编程</strong><span>欧姆龙、西门子、CODESYS（倍福 / 汇川 / 信捷等）、基恩士</span></li>
+                <li><strong>HMI 开发</strong><span>MCGS（昆仑通态）、WEINVIEW（威纶通）、西门子、CODESYS、汇川</span></li>
+                <li><strong>工业机器人集成</strong><span>熟悉 Epson、三菱、安川、电装、雅马哈、东芝等品牌</span></li>
+                <li><strong>上位机开发</strong><span>掌握 C# WinForms 与 WPF 程序开发</span></li>
+                <li><strong>通信协议</strong><span>精通 RS232/485、Modbus RTU/TCP、TCP/IP，熟悉 EtherCAT、PROFINET、EtherNet/IP 等工业总线</span></li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <p class="card-title">研发提效与标准化</p>
+              <p>致力于提升研发效率、推动编程标准化，自主开发欧姆龙 PLC 功能块与库文件，涵盖气缸 / 电机控制、产量统计、TCP 通信、CiA 402 伺服控制、机械手与轴组控制、DXF 文件解析、良率与稼动率统计等。</p>
+            </div>
+            <div class="about-card">
+              <p class="card-title">项目管理与团队培养</p>
+              <p>多次主导完整线体项目，并带领团队完成开发、调试与售后的全流程，具备项目统筹与团队培养能力，助力新人快速成长。</p>
+            </div>
           </div>
           <div class="chips">
-            <span class="chip">CODESYS / MetaFacture</span>
-            <span class="chip">欧姆龙 / 西门子 / 三菱 PLC</span>
-            <span class="chip">伺服运动控制</span>
-            <span class="chip">工业通信</span>
-            <span class="chip">电气设计</span>
-            <span class="chip">硬件选型</span>
-            <span class="chip">爱普生 / 三菱 / 电装机器人</span>
-            <span class="chip">昆仑通态 / 威纶通 / 西门子 HMI</span>
-            <span class="chip">C# WPF / Avalonia</span>
+            <span class="chip">欧姆龙 / 西门子 / CODESYS</span>
+            <span class="chip">基恩士</span>
+            <span class="chip">MCGS / 威纶通 / 西门子 HMI</span>
+            <span class="chip">Epson / 三菱 / 安川 / 电装机器人</span>
+            <span class="chip">C# WinForms / WPF</span>
+            <span class="chip">Modbus / EtherCAT / PROFINET</span>
+            <span class="chip">MetaFacture / Avalonia</span>
             <span class="chip">Android</span>
           </div>
         </div>
+      </div>
+      <div class="exp reveal">
+        <div class="sec-label">工作经历</div>
+        <ol class="exp-list">
+          <li><span class="exp-date">2023.10 – 至今</span><span class="exp-role">资深电气工程师</span></li>
+          <li><span class="exp-date">2021.05 – 2023.10</span><span class="exp-role">资深电气工程师</span></li>
+          <li><span class="exp-date">2019.03 – 2021.04</span><span class="exp-role">电气工程师</span></li>
+        </ol>
+        <p class="exp-note">所在企业以 3C 消费电子设备为主，苹果相关项目居多，同时涉及汽车零部件项目。</p>
       </div>
     </div>
   </section>
