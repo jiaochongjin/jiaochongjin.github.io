@@ -125,7 +125,11 @@ def build_payload(repos):
 
 
 def upload(token, content_text):
-    """仅在内容与远端不同（忽略时间戳）时提交到 main 分支。"""
+    """仅在内容与远端不同（忽略时间戳）时提交到 main 分支。
+
+    返回 (状态描述, 与远端一致的最终文件内容)。内容未变化时返回远端原文，
+    避免本地文件的时间戳漂移导致工作区出现无意义改动。
+    """
     contents_url = "https://api.github.com/repos/%s/contents/%s" % (SITE_REPO, DATA_PATH)
     remote = api(contents_url + "?ref=" + BRANCH, token)
     new_repos = json.loads(content_text)["repos"]
@@ -134,7 +138,7 @@ def upload(token, content_text):
             old_text = base64.b64decode(remote["content"]).decode("utf-8")
             old_repos = json.loads(old_text).get("repos")
             if old_repos == new_repos:
-                return "unchanged"
+                return "unchanged", old_text
         except Exception:
             pass
     body = {
@@ -147,7 +151,7 @@ def upload(token, content_text):
     res = api(contents_url, token, method="PUT", body=body)
     if not isinstance(res, dict) or not res.get("commit"):
         raise RuntimeError("提交 data/repos.json 失败：%s" % (res,))
-    return "updated -> " + res["commit"]["sha"][:7]
+    return "updated -> " + res["commit"]["sha"][:7], content_text
 
 
 def main():
@@ -156,9 +160,9 @@ def main():
         repos = fetch_public_repos(token)
         payload = build_payload(repos)
         content_text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        status, final_text = upload(token, content_text)
         LOCAL_DATA.parent.mkdir(parents=True, exist_ok=True)
-        LOCAL_DATA.write_text(content_text, encoding="utf-8", newline="\n")
-        status = upload(token, content_text)
+        LOCAL_DATA.write_text(final_text, encoding="utf-8", newline="\n")
         log("同步完成：%d 个公开仓库，%s" % (len(repos), status))
         return 0
     except Exception as e:
