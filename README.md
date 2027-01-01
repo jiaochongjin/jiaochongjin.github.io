@@ -2,6 +2,10 @@
 
 基于 GitHub Pages 的个人网站，访问地址：<https://jiaochongjin.github.io>
 
+## 设计参考
+
+界面视觉遵循 `awesome-design-md` 的 Apple DESIGN.md：黑色 44px 全局导航、白色/羊皮纸色/近黑色全幅 tile 交替、单一 Action Blue、18px 卡片圆角、无装饰渐变与卡片阴影，正文 17px、标题 600 字重、仅头像使用产品级投影。
+
 ## 结构
 
 - `index.html`：单文件站点（内联 CSS/JS，无构建步骤）
